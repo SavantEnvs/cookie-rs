@@ -1,0 +1,58 @@
+[package]
+name = "cookie-mayhem-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.cookie]
+path = "../.."
+features = ["percent-encode", "secure"]
+
+# Keep this crate out of upstream's workspace
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "cookie_parse"
+path = "fuzz_targets/cookie_parse.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "cookie_parse_encoded"
+path = "fuzz_targets/cookie_parse_encoded.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "split"
+path = "fuzz_targets/split.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "private_decrypt"
+path = "fuzz_targets/private_decrypt.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "signed_verify"
+path = "fuzz_targets/signed_verify.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "jar"
+path = "fuzz_targets/jar.rs"
+test = false
+doc = false

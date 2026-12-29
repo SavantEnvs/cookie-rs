@@ -1,0 +1,9 @@
+project: savantenvs/cookie-rs
+target: jar
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/jar/testsuite
+cmds:
+  - cmd: /mayhem/jar
+    libfuzzer: true
+    timeout: 10

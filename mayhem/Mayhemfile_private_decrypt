@@ -1,0 +1,9 @@
+project: savantenvs/cookie-rs
+target: private_decrypt
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/private_decrypt/testsuite
+cmds:
+  - cmd: /mayhem/private_decrypt
+    libfuzzer: true
+    timeout: 10

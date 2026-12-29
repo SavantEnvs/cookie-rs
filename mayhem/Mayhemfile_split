@@ -1,0 +1,9 @@
+project: savantenvs/cookie-rs
+target: split
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/split/testsuite
+cmds:
+  - cmd: /mayhem/split
+    libfuzzer: true
+    timeout: 10

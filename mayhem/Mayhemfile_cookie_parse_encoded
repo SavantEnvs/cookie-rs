@@ -1,0 +1,9 @@
+project: savantenvs/cookie-rs
+target: cookie_parse_encoded
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cookie_parse_encoded/testsuite
+cmds:
+  - cmd: /mayhem/cookie_parse_encoded
+    libfuzzer: true
+    timeout: 10
